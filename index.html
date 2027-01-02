@@ -236,6 +236,7 @@
       <a href="#download">Скачать</a>
     </div>
     <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="https://t.me/wh0amit" target="_blank" rel="noopener">Telegram</a>
       <a class="btn btn-ghost btn-sm" href="https://www.donationalerts.com/r/whoamit" target="_blank" rel="noopener">Поддержать</a>
       <a class="btn btn-chrome btn-sm" href="#download">Скачать 2.0</a>
     </div>
@@ -247,7 +248,7 @@
     <h1>Максимум скорости<br/>после переустановки Windows</h1>
     <p class="sub">72 твика реестра, установка программ через winget, очистка кэшей, деблоатер UWP, 40 DNS с автоподбором лучшего по пингу и вкладка «Безопасность» — попробуй интерфейс прямо здесь.</p>
     <div class="cta" id="download">
-      <a class="btn btn-chrome" href="https://github.com/driverrrrrr/WhoOptimize/releases/latest/download/WhoOptimize.exe" onclick="trackDownload()">Скачать WhoOptimize 2.0 (.exe)</a>
+      <a class="btn btn-chrome" href="https://github.com/driverrrrrr/WhoOptimize/releases/latest/download/WhoOptimize_Setup.exe" onclick="trackDownload()">Скачать WhoOptimize 2.0 (Установщик)</a>
       <a class="btn btn-ghost" href="https://www.donationalerts.com/r/whoamit" target="_blank" rel="noopener">Поддержать проект</a>
     </div>
   </section>
@@ -298,10 +299,10 @@
       <p>Программа полностью бесплатна и без рекламы. Если она сэкономила тебе время после переустановки Windows — можешь поддержать разработку и выход новых обновлений.</p>
     </div>
     <!-- Ссылка на поддержку проекта (DonationAlerts) -->
-    <a class="btn btn-chrome" href="https://www.donationalerts.com/r/whoamit" target="_blank" rel="noopener">Поддержать проект →</a>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><a class="btn btn-ghost" href="https://t.me/wh0amit" target="_blank" rel="noopener">ТГК разработчика</a><a class="btn btn-chrome" href="https://www.donationalerts.com/r/whoamit" target="_blank" rel="noopener">Поддержать проект →</a></div>
   </section>
 
-  <footer>WhoOptimize 2.0 • Публичный релиз.</footer>
+  <footer>WhoOptimize 2.0 • <a href="https://t.me/wh0amit" target="_blank" rel="noopener" style="color:#CFD6E6;text-decoration:none">Telegram разработчика (@wh0amit)</a> • <a href="https://github.com/driverrrrrr/WhoOptimize" target="_blank" rel="noopener" style="color:#CFD6E6;text-decoration:none">GitHub</a></footer>
 </div>
 
 
@@ -423,7 +424,7 @@ function renderDemo() {
         <span class="pill" style="margin-bottom:4px">Доступно в приложении</span>
         <h4>Вкладка «${tabObj.label}»</h4>
         <p>В веб-демо показана только часть интерфейса. Скачай WhoOptimize 2.0 для Windows — там реально работают очистка кэшей, удаление UWP, установка программ через winget, SFC/DISM и авто-бэкапы реестра.</p>
-        <a class="btn btn-chrome btn-sm" href="https://github.com/driverrrrrr/WhoOptimize/releases/latest/download/WhoOptimize.exe" onclick="trackDownload()">Скачать бесплатно (.exe)</a>
+        <a class="btn btn-chrome btn-sm" href="https://github.com/driverrrrrr/WhoOptimize/releases/latest/download/WhoOptimize_Setup.exe" onclick="trackDownload()">Скачать бесплатно (.exe)</a>
       </div>`;
   }
 }
@@ -466,6 +467,26 @@ window.addEventListener('keydown', (e) => {
   if(e.key === 'Escape'){
     document.getElementById('shotLightbox').classList.remove('open');
   }
+});
+</script>
+<script>
+function trackSiteEvent(ev, detail) {
+  try {
+    fetch("https://whooptimize-stats.drivegg77742.workers.dev/event", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ event: ev, detail: detail || "" }),
+      keepalive: true
+    }).catch(function(){});
+  } catch (_) {}
+}
+document.addEventListener("click", function(e) {
+  var a = e.target.closest && e.target.closest("a[href]");
+  if (!a) return;
+  var href = a.getAttribute("href") || "";
+  if (href.indexOf("t.me/wh0amit") !== -1) trackSiteEvent("site_tg_click", "website");
+  else if (href.indexOf("donationalerts.com") !== -1) trackSiteEvent("site_donate_click", "website");
+  else if (href.indexOf("github.com/driverrrrrr/WhoOptimize") !== -1 && href.indexOf("/releases/") === -1) trackSiteEvent("site_github_click", "website");
 });
 </script>
 </body>
